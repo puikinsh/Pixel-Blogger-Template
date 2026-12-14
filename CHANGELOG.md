@@ -24,6 +24,7 @@ Development candidate. Native Blogger acceptance and publication are pending.
 
 ### Fixed
 
+- Improve the contact form Send label contrast and restore its dark hover background.
 - Preserve embedded images, third-party CDN paths and query parameters when resizing Blogger thumbnails.
 - Omit empty label links and render Blogger’s results message directly, including text containing quotes.
 - Separate the close button from the search input.

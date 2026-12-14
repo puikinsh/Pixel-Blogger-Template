@@ -56,3 +56,42 @@ for (const width of [280, 320, 375, 768, 1024]) {
     runBrowser(body, script, width, screenshot);
   });
 }
+
+test('footer Send label meets AA contrast at rest, on focus and with hover styles', { skip: !chrome }, () => {
+  const { css } = require('./browser-support.cjs');
+  // Replay the production hover rule without requiring mouse input in headless Chrome.
+  const hover = css.match(/\.contact-form-button-submit:hover\s*\{[^}]+\}/)[0].replace(':hover', '.simulate-hover');
+  const body = `<style>${hover}</style><div id="pixel-footer"><form>
+    <input class="contact-form-button contact-form-button-submit" id="ContactForm1_contact-form-submit" type="button" value="Send">
+  </form></div>`;
+  runBrowser(body, `
+    function luminance(rgb) {
+      var channels = rgb.match(/[0-9]+/g).map(function (value) {
+        var c = Number(value) / 255;
+        return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
+      });
+      return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+    }
+    var send = document.querySelector('input');
+    function verify(state) {
+      var style = getComputedStyle(send);
+      var text = luminance(style.color), bg = luminance(style.backgroundColor);
+      var ratio = (Math.max(text, bg) + .05) / (Math.min(text, bg) + .05);
+      if (!(ratio >= 4.5)) throw Error(state + ' contrast ' + ratio);
+      return style.backgroundColor;
+    }
+    try {
+      var normal = verify('normal');
+      send.focus();
+      verify('focus');
+      if (getComputedStyle(send).outlineStyle === 'none') throw Error('missing focus outline');
+      send.blur();
+      send.classList.add('simulate-hover');
+      if (verify('hover') === normal) throw Error('hover background overridden');
+      document.body.dataset.result = 'passed';
+    } catch (error) {
+      var pre = document.createElement('pre');
+      pre.id = 'failure'; pre.textContent = error.message; document.body.appendChild(pre);
+    }
+  `, 375);
+});
