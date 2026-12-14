@@ -30,7 +30,7 @@ Created and maintained by [Colorlib](https://colorlib.com), Pixel is a fast, AdS
 
 ## Pixel 2.5.0 candidate
 
-This branch includes reading time, a linked contents list, reading progress, light and dark article themes, copy-link sharing and related stories. Choose the original featured grid or three equal columns. See the [candidate notes](docs/releases/2.5.0.md) before testing.
+Pixel keeps its original masthead, 60/40 featured grid, magazine sections, sidebar, and article design by default. The [setup guide](docs/SETUP.md) explains how to opt into three equal columns, reading tools or related stories. See the [candidate notes](docs/releases/2.5.0.md) before testing.
 
 The public demo and latest stable download remain on 2.4.1. In GitHub Releases, choose **pixel-blogger-template.zip** for the full package or **Pixel-Blogger-Template.xml** for the theme alone.
 

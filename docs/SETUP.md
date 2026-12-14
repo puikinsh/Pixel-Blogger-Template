@@ -23,19 +23,19 @@ There is one pagination bar. Older/Newer links remain available, with optional p
 
 ## Article controls in 2.5.0
 
-Open a post to see the estimate (220 words per minute), reading theme and **Copy link**. Light is the default. Dark and System affect the article and controls only. The browser remembers the choice when storage is available. If clipboard access fails, copy the selected address manually. Long articles show progress as you scroll.
+Pixel keeps the original post layout by default. To enable the reader on a single post, open its HTML editor and add `data-pixel-reader="true"` to an existing paragraph. To enable related stories, add `data-pixel-related="true"`. The two options work independently.
+
+```html
+<p data-pixel-reader="true" data-pixel-related="true">Your opening paragraph.</p>
+```
+
+With the reader enabled, open the post to see the estimate (220 words per minute), reading theme and **Copy link**. Light is the default. Dark and System affect the article and controls only. The browser remembers the choice when storage is available. If clipboard access fails, copy the selected address manually. Long articles show progress as you scroll.
 
 Use at least three visible H2 or H3 headings to enable **On this page**. Pixel keeps existing heading IDs. It skips articles containing a navigation block, `#toc` or `.toc` when generating contents. Use unique IDs if you link to specific sections.
 
-With post labels visible, Pixel requests up to five posts for the first label near the author box. It displays up to three other stories. An unavailable feed leaves the section out.
+With related stories enabled and post labels visible, Pixel requests up to five posts for the first label near the author box. It displays up to three other stories. An unavailable feed leaves the section out.
 
-Add any of these attributes to a wrapper inside the post HTML to disable individual features.
-
-| Attribute | Effect |
-| --- | --- |
-| `data-pixel-no-toc="true"` | Hide generated contents |
-| `data-pixel-no-reader="true"` | Skip all reader controls and typography changes |
-| `data-pixel-no-related="true"` | Skip related posts and their request |
+Remove either attribute to turn that feature off. To keep the reader without the contents list, add `data-pixel-no-toc="true"` to the same paragraph.
 
 ## Navigation
 

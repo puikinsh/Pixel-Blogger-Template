@@ -362,7 +362,7 @@ li.hasSubmenu.isMega > ul{position: absolute;width: 100%;left:0px;right:0px;}
 .pixel-time:before{content: "\f017";font-family:"Pixel Icons";font-weight:400;color:#bbb;margin-right:5px}
 .pixel-label a {border:1px solid #fff;background: transparent;  border-radius: 0px;padding: 5px 10px;position: relative;display: inline-block;text-transform: uppercase;color: #fff;font-size: 12px;position: relative;line-height: 14px;margin-bottom: 5px;}
 .slidebg .pixelfeatured .pixel-hero .pixel-hero-content .pixelfeatured-title a{ font-size: 22px;line-height: 26px;font-weight: 600;padding: 10px 0px;}
-.slidebg .pixelfeatured .pixel-hero .pixel-hero-content .pixelfeatured-title a:hover,.pixelfeatured .pixel-secondary .pixel-content .pixelfeatured-title a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.slidebg .pixelfeatured .pixel-hero .pixel-hero-content .pixelfeatured-title a:hover,.pixelfeatured .pixel-secondary .pixel-content .pixelfeatured-title a:hover{color: $maincolor;}
 .pixelfeatured .pixel-secondary .pixel-content .pixelfeatured-title a{font-weight: 600;line-height: 22px;letter-spacing: 0;margin-top: 5px;font-size: 18px;}
 .pixelfeatured .pixel-secondary .pixel-content .pixelfeatured-title{margin: 10px 0px;}
 .pixelfeatured h2{display: none;}
@@ -409,11 +409,7 @@ ol{padding-left: 20px;box-sizing:border-box;width:100%;}
 /* Custom List widget */
 .pixel-box-list{padding: 0px 15px;margin-top:-50px;position: relative;}
 .pixel-box-inside{background: #fff;padding: 10px 20px;box-sizing: border-box;}
-.pixel-hero .blsm-img::after,.pixl .pixel-featured .pixel-secondary .pixel-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 15%,rgba(0,0,0,.24) 42%,rgba(0,0,0,.88) 100%)}
-.pixelfeatured .pixel-featured :is(.pixel-author,.pixel-time){color:#f4f4f5}
-.pixelfeatured .pixel-featured .pixelfeatured-title{overflow-wrap:anywhere}
-.pixelfeatured .pixel-featured .pixel-secondary .pixel-label a{background:rgba(0,0,0,.55)}
-
+.pixel-hero .blsm-img::after, .pixl .pixel-featured .pixel-secondary .pixel-thumb::after{content: "";position: absolute;top: 0px;bottom: 0px;left: 0px;right: 0px;background: rgba(0, 0, 0, 0) linear-gradient(to bottom, transparent 0%, transparent 0%, rgba(0, 0, 0, 0.5) 100%, rgba(0, 0, 0, 0.1) 100%) repeat scroll 0 0;display: block;height: 100%;}
 .grid-item:hover .pixel-article .pixel-bgr{background: rgba(0, 0, 0, 0.5);opacity: 1;transition:.6s all ease;}
 .grid-item .post-cat{filter: blur(30px);opacity: 0;transition:.6s all ease;}
 .grid-item:hover .post-cat{opacity: 0;filter:blur(0px)}
@@ -948,10 +944,7 @@ h1.post-title{font-size:17px}
 .search-transition-wrap .btn-mini-close{position:absolute;top:auto;bottom:calc(100% + 12px);right:20px;min-width:44px;min-height:44px}
 .search-transition-wrap .form-control::placeholder{color:#d4d4d8}
 .search-transition-wrap .input-group .btn{min-width:44px;min-height:44px;top:3px}
-.messager-text h1{font-size:clamp(22px,4vw,36px);line-height:1.3;overflow-wrap:anywhere}
-.pixel-no-results{margin:16px;padding:32px 16px;text-align:center;background:#f4f4f5;color:#27272a;border-radius:12px}
-.pixel-no-results p{margin:12px auto;font-size:16px;line-height:1.6}
-.pixel-no-results a{display:inline-block;text-decoration:underline;padding:12px}
+.messager-text h1{padding:30px 0;font-weight:600;font-size:clamp(22px,4vw,36px);line-height:1.39;overflow-wrap:anywhere}
 @media(max-height:240px){.search-transition-wrap .search-transition-inner{top:64%}}
 .midalizer{
 margin: 0 auto;
@@ -998,23 +991,23 @@ padding: 20px 0px;
 }
 
 
-/* Reading controls are scoped to articles. */
+/* Optional reading tools and related posts. */
 .pixel-reader,.post-body[data-pixel-reader]{--paper:#fff;--ink:#27272a;--sub:#52525b;--rule:#e4e4e7;--link:$(maincolor);background:var(--paper);color:var(--ink);box-sizing:border-box;padding:clamp(14px,2.5vw,26px);overflow-wrap:anywhere}
 .pixel-reader[data-mode="dark"],.post-body[data-pixel-reader][data-pixel-mode="dark"]{--paper:#18181b;--ink:#fafafa;--sub:#d4d4d8;--rule:#52525b;--link:#a7c7ff;color-scheme:dark}
 @media(prefers-color-scheme:dark){
   .pixel-reader[data-mode="auto"],.post-body[data-pixel-reader][data-pixel-mode="auto"]{--paper:#18181b;--ink:#fafafa;--sub:#d4d4d8;--rule:#52525b;--link:#a7c7ff;color-scheme:dark}
 }
-.pixel-reader{font:500 14px/1.5 system-ui,sans-serif;padding-bottom:0;border-radius:12px 12px 0 0}
+.pixel-reader{font:inherit;padding-bottom:0}
 .pixel-reader-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
 .pixel-reader-row span{margin-right:auto;color:var(--sub)}
-.pixel-reader :is(button,select,input){font:inherit;border:1px solid var(--rule);border-radius:8px;color:inherit;background:var(--paper);padding:6px 10px;min-height:42px;max-width:100%;box-sizing:border-box;cursor:pointer}
+.pixel-reader :is(button,select,input){font:inherit;border:1px solid var(--rule);color:inherit;background:var(--paper);padding:6px 10px;min-height:42px;max-width:100%;box-sizing:border-box;cursor:pointer}
 .pixel-reader input{width:100%}
 .pixel-reader [role=status]:not(:empty){padding:8px 0}
 .pixel-reader summary{cursor:pointer;padding:14px 0;font-weight:600}
 .pixel-reader nav a{display:block;color:var(--link);padding:7px 0}
 .pixel-reader :focus-visible,.post-body[data-pixel-reader] :focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .pixel-reader :is(a,summary,button):hover,.pixel-related a:hover{text-decoration:underline}
-.post-body[data-pixel-reader]{font-size:clamp(16px,1.3vw,18px);line-height:1.75;border-radius:0 0 12px 12px}
+.post-body[data-pixel-reader]{font-size:clamp(16px,1.3vw,18px);line-height:1.75}
 .post-body[data-pixel-reader] :is(h1,h2,h3,h4,h5,h6){color:inherit;scroll-margin-top:24px;text-wrap:balance}
 .post-body[data-pixel-reader] a{color:var(--link)}
 .post-body[data-pixel-reader] :is(pre,code,blockquote){background:var(--paper);color:var(--ink)}
@@ -1023,24 +1016,14 @@ padding: 20px 0px;
 .pixel-related h2{font-size:22px;line-height:1.3;margin-bottom:12px}
 .pixel-related a{display:flex;align-items:center;gap:16px;border-top:1px solid #e4e4e7;padding:14px 0;font-size:16px;line-height:1.5;font-weight:600}
 .pixel-related img{width:80px;height:60px;object-fit:cover;border-radius:6px}
-.pixel-post-author .post-author .author-content p{font-size:15px;line-height:1.65;overflow-wrap:anywhere}
-.pixel-post-author .post-author .author-img img{border-radius:50%;object-fit:cover}
-@media(max-width:500px){
-  .pixel-post-author .post-author{display:block}
-  .pixel-post-author .post-author .author-content{padding:0;display:block}
-  .pixel-post-author .post-author .author-img{float:none;width:auto}
-}
-@media(max-width:980px){
-  .pixel-navigation .selectnav{min-height:44px;margin-top:8px;border-radius:8px;font-size:16px}
-}
 @media print{.pixel-reader,.pixel-progress,.pixel-related{display:none}.post-body[data-pixel-reader]{--paper:white!important;--ink:black!important;--link:black!important}}
 
-.pixelfeatured .pixel-featured .pixel-cover{display:block;width:100%;height:100%;object-fit:cover}
+.pixelfeatured .pixel-featured .pixel-cover{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .pixelfeatured .pixel-featured:has(.pixel-hero:only-child){grid-template-columns:100%}
 .pixelfeatured .pixel-hero:only-child{padding:0}
 @media(min-width:769px){
-  .pixl .pixel-hero .pixelfeatured-thumb{min-height:320px}
-  .pixl .pixel-hero .blsm-img{position:absolute;inset:0}
+  .pixl .pixel-hero:only-child .pixelfeatured-thumb,.pixl .pixel-columns .pixel-hero .pixelfeatured-thumb{min-height:320px}
+  .pixl .pixel-featured:not(.pixel-columns):has(.pixel-secondary:nth-child(2):last-child) .pixel-hero .pixelfeatured-thumb{min-height:240px}
   .pixelfeatured .pixel-featured.pixel-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .pixl .pixel-columns .pixel-hero{grid-row:auto;padding:0}
   .pixl .pixel-featured.pixel-columns .pixel-secondary{padding:0}
@@ -1167,7 +1150,7 @@ window.addEventListener("load", pixelIconFallback);
 <body expr:class='data:blog.pageType'>
 <a class='skip-link' href='#main-wrapper'>Skip to content</a>
 
-<dialog aria-label='Search this blog' class='searchform-wrap search-transition-wrap' id='pixel-search-dialog'><div class='search-transition-inner'><form action='/search' class='searchform' method='get'><div class='input-group'> <input aria-label='Search query' class='form-control' name='q' placeholder='Search stories…' type='search' value=''/> <button aria-label='Search' class='btn btn-primary' type='submit'></button> </div></form>                                <button aria-label='Close search' class='btn-mini-close float-end' type='button'><i aria-hidden='true' class='fa-solid fa-xmark'></i></button></div></dialog>
+<dialog aria-label='Search this blog' class='searchform-wrap search-transition-wrap' id='pixel-search-dialog'><div class='search-transition-inner'><form action='/search' class='searchform' method='get'><div class='input-group'> <input aria-label='Search query' class='form-control' name='q' placeholder='Search ... ' type='text' value=''/> <button aria-label='Search' class='btn btn-primary' type='submit'></button> </div></form>                                <button aria-label='Close search' class='btn-mini-close float-end' type='button'><i aria-hidden='true' class='fa-solid fa-xmark'></i></button></div></dialog>
 <div class='adminbar' style='display:none'>
 <div class='theme-opt'>
     <b:section class='option' id='option' maxwidgets='1' name='Layout Setup' preferred='no' showaddelement='no'>
@@ -1557,7 +1540,7 @@ window.addEventListener("load", pixelIconFallback);
 <div class='pixel-wrapper padders'>
   <div class='body-row midalizer'>
     <p>It looks like nothing was found at this location. Maybe try a search?</p>
-<form action='/search' class='searchform' method='get'><div class='input-group'> <input aria-label='Search query' class='form-control' name='q' placeholder='Search stories…' type='search' value=''/> <button aria-label='Search' class='btn btn-primary' type='submit'></button> </div><div/></form>
+<form action='/search' class='searchform' method='get'><div class='input-group'> <input aria-label='Search query' class='form-control' name='q' placeholder='Search ... ' type='text' value=''/> <button aria-label='Search' class='btn btn-primary' type='submit'></button> </div><div/></form>
 </div>
 </div>
 <!--ERROR PAGE-->
@@ -1661,12 +1644,8 @@ window.addEventListener("load", pixelIconFallback);
       <b:if cond='data:blog.url == data:blog.homepageUrl'><div class='custwid col-md-12'><div class='widget'><h2>Latest News</h2></div></div></b:if>
 
 <b:if cond='data:numPosts == 0'>
-  <div class='pixel-no-results'>
-    <h2>No posts found</h2>
-    <p>Try a shorter search or browse the latest posts.</p>
-    <a expr:href='data:blog.homepageUrl'>Back to home</a>
-  </div>
-</b:if>
+        <div class='pixel-widget gallery'><div class='pixel-empty'><div class='pixel-no-post'><div class='pixel-entry-no-icon'><img alt='' class='pixel-empty' src='https://4.bp.blogspot.com/-wPwjv7-YYGY/Wc98wlDT8qI/AAAAAAAAAEE/mH8YkPl8qJAH9FMuFKcShQvXXYMmVyrIgCLcBGAs/s1600/notfound.png'/></div><div class='pixel-no-title'><h3 class='pixel-postmatch'>No posts found.</h3><a expr:href='data:blog.homepageUrl'>Back to home</a></div></div></div></div>
+      </b:if>
 
       <b:loop values='data:posts' var='post'>
         <b:if cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}'>
@@ -3868,7 +3847,8 @@ function initCommentScroll() {
 
 function pixelReadingTools() {
   var article = document.querySelector("#body-wrapper.item:not(.static_page) #Blog1 .post-body");
-  if (!article || article.hasAttribute("data-pixel-reader") || article.querySelector("[data-pixel-no-reader]")) return;
+  if (!article || article.hasAttribute("data-pixel-reader") ||
+      !article.querySelector('[data-pixel-reader="true"]')) return;
   var text = article.innerText.trim();
   if (!text) return;
   article.setAttribute("data-pixel-reader", "");
@@ -3958,7 +3938,8 @@ function pixelReadingTools() {
 
 function pixelRelatedPosts() {
   var post = document.querySelector("#body-wrapper.item:not(.static_page) #Blog1 .post-item");
-  if (!post || post.querySelector(".pixel-related, [data-pixel-no-related]")) return;
+  if (!post || post.querySelector(".pixel-related") ||
+      !post.querySelector('.post-body [data-pixel-related="true"]')) return;
   var label = post.querySelector(".pixel-left-tags a[rel=tag]");
   var author = post.querySelector(".pixel-post-author");
   if (!label || !author || !label.textContent.trim()) return;
@@ -4004,6 +3985,9 @@ function pixelRelatedPosts() {
   observer.observe(author);
 }
 
+var pixelMessage = document.querySelector("#Blog1 .messager-text");
+var pixelNavigation = document.querySelector(".pixel-navigation");
+if (pixelMessage && pixelNavigation) pixelNavigation.after(pixelMessage);
 initMainMenu();
 initMegaMenus();
 selectnav("nav");

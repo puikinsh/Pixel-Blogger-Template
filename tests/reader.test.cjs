@@ -28,6 +28,11 @@ for (const width of [320, 1200]) {
         pixelReadingTools();
         check(!document.querySelector('.pixel-reader'), 'static pages stay unchanged');
         wrapper.classList.remove('static_page');
+        var originalPost = article.outerHTML;
+        pixelReadingTools();
+        check(!document.querySelector('.pixel-reader, .pixel-progress') && article.outerHTML === originalPost,
+          'default articles retain the original typography, contents and layout');
+        article.querySelector('p').dataset.pixelReader = 'true';
         pixelReadingTools();
         pixelReadingTools();
         var tools = document.querySelector('.pixel-reader');
@@ -57,10 +62,14 @@ for (const width of [320, 1200]) {
         pixelFetchFeed = function(url, success) { request=url; success({feed:{entry:entries}}); };
         window.IntersectionObserver = undefined;
         pixelRelatedPosts();
+        check(!request && !document.querySelector('.pixel-related'), 'related posts require separate opt-in');
+        article.querySelector('p').dataset.pixelRelated = 'true';
+        pixelRelatedPosts();
         check(request.endsWith('/-/Travel%20%26%20Food?alt=json&max-results=5'),'topic feed');
         check(document.querySelectorAll('.pixel-related a').length === 1 && !document.querySelector('.pixel-related b'), 'exclude self, duplicates and markup');
         for (var layout of ['default','columns']) {
           document.querySelector('.widget-content').innerHTML = '<span data-type="pixelfeatured" data-label="Travel" data-layout="'+layout+'"></span>';
+          if (layout === 'default') document.querySelector('.widget-content span').removeAttribute('data-layout');
           initFeaturedGrid();
           var cover = document.querySelector('.pixel-hero img');
           check(cover.fetchPriority === 'high' && cover.srcset.includes('480w'), 'responsive hero');
@@ -68,6 +77,19 @@ for (const width of [320, 1200]) {
           check(document.querySelector('.pixel-secondary .pixel-label a').textContent === 'Travel & Food','label rendered');
           check(cover.offsetHeight >= 280 && cover.offsetWidth > 0, 'visible cover');
           check(document.documentElement.scrollWidth <= innerWidth, 'no horizontal overflow');
+          if (layout === 'default') {
+            var lead = document.querySelector('.pixel-hero').getBoundingClientRect();
+            var secondary = document.querySelectorAll('.pixel-secondary');
+            var first = secondary[0].getBoundingClientRect(), last = secondary[1].getBoundingClientRect();
+            check(!document.querySelector('.pixel-columns'), 'classic layout by default');
+            check(last.top >= first.bottom, 'stacked secondary stories');
+            if (innerWidth > 768) {
+              check(Math.abs(lead.width / first.width - 1.5) < .01, 'classic 60/40 grid');
+              check(lead.height === 490 && lead.bottom === last.bottom, 'lead spans two stacked tiles');
+            } else {
+              check(first.top >= lead.bottom && lead.width === first.width, 'mobile story stack');
+            }
+          }
           if (layout === 'columns' && innerWidth > 768) check(Math.abs(cover.offsetWidth - document.querySelector('.pixel-secondary').offsetWidth) <= 1, 'equal columns');
         }
         document.body.dataset.result = 'passed';
