@@ -1,4 +1,10 @@
-# Upgrading to Pixel 2.4.0
+# Upgrading to Pixel 2.5.0
+
+Test this candidate on a separate blog first. Retain the previous XML and gadget settings for rollback. Existing featured widgets keep their original layout. To try the equal-column option, add `data-layout="columns"` to the featured span. The [setup guide](SETUP.md) covers reader preferences and post-level opt-outs.
+
+Check posts with custom colors in dark reading mode, long headings, related stories, ads, comments and mobile navigation. Restore your backup if any owner content changes unexpectedly.
+
+## Earlier 2.4.0 upgrade
 
 Released November 5, 2026. This release updates the existing Blogger theme; it does not migrate posts or require a new blog.
 

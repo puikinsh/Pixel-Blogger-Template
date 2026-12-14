@@ -5,8 +5,8 @@
 .static_page .postmarg{position:relative;bottom:auto;padding:32px 20px!important}
 .static_page .postmarg .entry-title{color:#2e2e2e}
 </style>
-<p><strong>Pixel 2.4.1</strong> is Colorlib's free news and magazine Blogger theme. This guide covers installation, navigation, feed widgets, ads, comments, and upgrades.</p>
-<p><a href="https://github.com/puikinsh/Pixel-Blogger-Template/releases/latest/download/pixel-blogger-template.zip">Download the Blogger theme ZIP</a> · <a href="https://github.com/puikinsh/Pixel-Blogger-Template/blob/v2.4.1/CHANGELOG.md">Release history</a> · <a href="https://github.com/puikinsh/Pixel-Blogger-Template/blob/v2.4.1/docs/UPGRADING.md">Upgrade guide</a></p>
+<p><strong>Pixel 2.5.0</strong> is Colorlib's free news and magazine Blogger theme. This guide covers installation, navigation, feed widgets, ads, comments, and upgrades.</p>
+<p><a href="https://github.com/puikinsh/Pixel-Blogger-Template/releases/latest">Choose pixel-blogger-template.zip</a> · <a href="https://github.com/puikinsh/Pixel-Blogger-Template/blob/master/CHANGELOG.md">Release history</a> · <a href="https://github.com/puikinsh/Pixel-Blogger-Template/blob/master/docs/UPGRADING.md">Upgrade guide</a></p>
 
 <h2 id="install">1. Install or upgrade</h2>
 <ol>
@@ -43,7 +43,10 @@
 <h2 id="featured">6. Featured grid</h2>
 <p>In <strong>Featured Grid Widget</strong>, enter this HTML and replace <code>travel</code> with a label used by published posts:</p>
 <pre><code>&lt;span data-type="pixelfeatured" data-label="travel"&gt;&lt;/span&gt;</code></pre>
-<p>The homepage grid displays up to three matching posts. Clear the gadget content to disable it.</p>
+<p>The homepage grid displays up to three matching posts. Add <code>data-layout="columns"</code> to the span for equal desktop columns. Clear the gadget content to disable it.</p>
+
+<h3>Reading and related stories</h3>
+<p>Choose Light, Dark or System on an article. Use at least three H2 or H3 headings to enable the contents list. Copy link uses the canonical post URL. Show labels and enable feeds to suggest more stories below the author box.</p>
 
 <h2 id="custom">7. Homepage lists and galleries</h2>
 <p>Add separate HTML/JavaScript gadgets inside <strong>Customized Widgets</strong>. These examples display five posts from a label:</p>
@@ -76,4 +79,4 @@
   <li><strong>The XML will not save:</strong> paste the entire file and preserve Blogger tags, widget IDs, CDATA, and escaped ampersands.</li>
   <li><strong>Pages slow down after customization:</strong> check added images, ad scripts, embeds, and tracking gadgets individually.</li>
 </ul>
-<p>For detailed instructions and current fixes, see the <a href="https://github.com/puikinsh/Pixel-Blogger-Template/blob/v2.4.1/docs/SETUP.md">repository setup guide</a>. Report reproducible theme bugs in <a href="https://github.com/puikinsh/Pixel-Blogger-Template/issues">GitHub Issues</a>, including the affected URL, browser, expected behavior, and steps to reproduce.</p>
+<p>For detailed instructions and current fixes, see the <a href="https://github.com/puikinsh/Pixel-Blogger-Template/blob/master/docs/SETUP.md">repository setup guide</a>. Report reproducible theme bugs in <a href="https://github.com/puikinsh/Pixel-Blogger-Template/issues">GitHub Issues</a>, including the affected URL, browser, expected behavior, and steps to reproduce.</p>

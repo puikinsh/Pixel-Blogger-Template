@@ -44,6 +44,8 @@ for (const width of [280, 320, 375, 768, 1024]) {
         var field = document.querySelector('dialog input').getBoundingClientRect();
         check(field.width >= Math.min(220, innerWidth - 40), 'search field is too narrow: ' + field.width);
         check(field.left >= 0 && field.right <= innerWidth, 'search field overflow');
+        var close = document.querySelector('dialog .btn-mini-close').getBoundingClientRect();
+        check(close.top >= 0 && close.bottom <= field.top, 'close control overlaps search');
         document.querySelector('dialog').close();
         document.body.dataset.result = 'passed';
       } catch (error) {

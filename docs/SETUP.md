@@ -21,6 +21,22 @@ Set **Layout → Posts Per Page** to a positive whole number, such as `6`. Match
 
 There is one pagination bar. Older/Newer links remain available, with optional page numbers inside that same bar. Blogger can automatically serve fewer posts than requested; on those pages, the template omits page numbers to avoid skipping posts. If the initial feed contains tied or invalid publication dates, only native links are shown. If a later numbered jump fails or has an ambiguous date boundary, the optional numbers are removed and native navigation remains. This follows [Blogger's automatic pagination behavior](https://blogger.googleblog.com/2010/02/auto-pagination-on-blogger.html).
 
+## Article controls in 2.5.0
+
+Open a post to see the estimate (220 words per minute), reading theme and **Copy link**. Light is the default. Dark and System affect the article and controls only. The browser remembers the choice when storage is available. If clipboard access fails, copy the selected address manually. Long articles show progress as you scroll.
+
+Use at least three visible H2 or H3 headings to enable **On this page**. Pixel keeps existing heading IDs. It skips articles containing a navigation block, `#toc` or `.toc` when generating contents. Use unique IDs if you link to specific sections.
+
+With post labels visible, Pixel requests up to five posts for the first label near the author box. It displays up to three other stories. An unavailable feed leaves the section out.
+
+Add any of these attributes to a wrapper inside the post HTML to disable individual features.
+
+| Attribute | Effect |
+| --- | --- |
+| `data-pixel-no-toc="true"` | Hide generated contents |
+| `data-pixel-no-reader="true"` | Skip all reader controls and typography changes |
+| `data-pixel-no-related="true"` | Skip related posts and their request |
+
 ## Navigation
 
 Edit **Layout → Main Navigation Menu**, keep sorting disabled, and arrange links in their intended order. The theme supplies a Home link automatically.
@@ -51,6 +67,12 @@ Edit the HTML/JavaScript gadgets in **Layout** using their HTML content editor. 
 
 ```html
 <span data-type="pixelfeatured" data-label="travel"></span>
+```
+
+For three equal desktop columns, use this variant. Both layouts stack at 768px and below.
+
+```html
+<span data-type="pixelfeatured" data-label="travel" data-layout="columns"></span>
 ```
 
 In **Customized Widgets**, use either a five-post list or gallery:

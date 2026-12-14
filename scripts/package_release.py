@@ -23,7 +23,13 @@ def main():
         parser.error("Template, README, and dated changelog versions must agree.")
     timestamp = datetime.strptime(match.group(1), "%Y-%m-%d").timetuple()[:6]
     names = ["Pixel-Blogger-Template.xml", "Pixel Demo Content.xml", "README.md", "CHANGELOG.md", "LICENSE", "CONTRIBUTING.md", "AGENTS.md"]
-    names += [str(p.relative_to(root)) for p in sorted((root / "docs").rglob("*.md"))]
+    # Local publishing notes and backups must never enter a public package.
+    names += ["docs/" + name + ".md" for name in (
+        "BLOGGER-PORTFOLIO-2026", "ISSUE-REVIEW-2026", "RELEASING",
+        "SETUP", "UPGRADING", "WEBSITE-AUDIT",
+    )]
+    names += [str(p.relative_to(root)) for p in sorted((root / "docs/releases").glob("*.md"))
+              if re.fullmatch(r"\d+\.\d+\.\d+\.md", p.name)]
     names += [str(p.relative_to(root)) for p in sorted((root / "demo").glob("*.html"))]
     names += [str(p.relative_to(root)) for p in sorted((root / "scripts").glob("*.py"))]
     names += [str(p.relative_to(root)) for p in sorted((root / "tests").iterdir()) if p.suffix in {".py", ".cjs"}]

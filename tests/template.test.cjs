@@ -216,3 +216,18 @@ for (const [hasPane, shortname, expected] of [[false, 'example-site', 0], [true,
     if (expected) assert.equal(loaded[0].src, 'https://example-site.disqus.com/embed.js');
   });
 }
+
+test('image resizing only changes recognized Blogger image paths', () => {
+  const context = vm.createContext({});
+  vm.runInContext(helpers, context);
+  const resize = value => context.pixelResizeImage(value, 'w480');
+  for (const original of [
+    'data:image/webp;base64,abc/s123abc/def',
+    'https://other.example/s320/keep.jpg',
+    'https://blogger.googleusercontent.com/photo?q=/s320/test',
+    'https://blogger.googleusercontent.com/photos123/image.jpg',
+  ]) assert.equal(resize(original), original);
+  assert.equal(resize('https://1.bp.blogspot.com/a/s72-c/test.jpg'), 'https://1.bp.blogspot.com/a/w480/test.jpg');
+  assert.equal(resize('background:url(https://blogger.googleusercontent.com/a/w400-h300-p-k-no-nu/test.jpg)'),
+    'background:url(https://blogger.googleusercontent.com/a/w480/test.jpg)');
+});

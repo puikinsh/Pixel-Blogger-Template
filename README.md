@@ -1,6 +1,6 @@
 # Pixel — Free News & Magazine Blogger Template
 
-[![Version](https://img.shields.io/badge/Version-2.4.1-2942ee.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-2.5.0-2942ee.svg)](CHANGELOG.md)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-zero_frameworks-F7DF1E?logo=javascript&logoColor=black)](http://vanilla-js.com/)
 [![Font Awesome](https://img.shields.io/badge/Font%20Awesome-7-528DD7?logo=fontawesome&logoColor=white)](https://fontawesome.com/)
@@ -11,7 +11,7 @@ Created and maintained by [Colorlib](https://colorlib.com), Pixel is a fast, AdS
 
 [![Pixel — free news & magazine Blogger template (Blogspot theme) by Colorlib](https://colorlib.com/wp/wp-content/uploads/sites/2/pixel-free-news-adsense-blogger-template.jpg)](https://pixel-template.blogspot.com)
 
-**[Live Demo](https://pixel-template.blogspot.com)** | **[Download ZIP](https://github.com/puikinsh/Pixel-Blogger-Template/releases/latest/download/pixel-blogger-template.zip)** | **[Setup & Troubleshooting](docs/SETUP.md)** | **[Changelog](CHANGELOG.md)**
+**[Live Demo](https://pixel-template.blogspot.com)** | **[Stable releases](https://github.com/puikinsh/Pixel-Blogger-Template/releases/latest)** | **[Setup & Troubleshooting](docs/SETUP.md)** | **[Changelog](CHANGELOG.md)**
 
 ## Features
 
@@ -28,6 +28,12 @@ Created and maintained by [Colorlib](https://colorlib.com), Pixel is a fast, AdS
 - **Font Awesome 7 icons, embedded** — the icons the theme uses ship inside the template as a subsetted font, so a stock install downloads no icon files at all; Google Fonts still load without blocking the first paint
 - **Self-updating copyright year** in the footer
 
+## Pixel 2.5.0 candidate
+
+This branch includes reading time, a linked contents list, reading progress, light and dark article themes, copy-link sharing and related stories. Choose the original featured grid or three equal columns. See the [candidate notes](docs/releases/2.5.0.md) before testing.
+
+The public demo and latest stable download remain on 2.4.1. In GitHub Releases, choose **pixel-blogger-template.zip** for the full package or **Pixel-Blogger-Template.xml** for the theme alone.
+
 ## What’s new in 2.4.1
 
 One pagination bar replaces the duplicated controls from 2.4.0. Blogs with tied publication dates use native Older/Newer links immediately; unsafe numbered controls are not offered. Includes the responsive SEO, mobile, and keyboard improvements from 2.4.0. See the [release notes](docs/releases/2.4.1.md) and [upgrade guide](docs/UPGRADING.md). The live demo is deployed separately; deployment status is recorded in the release notes.
@@ -36,7 +42,7 @@ One pagination bar replaces the duplicated controls from 2.4.0. Blogs with tied 
 
 Before upgrading, download a backup of your current theme from **Theme → Customize dropdown → Backup** and save your widget settings. Try changes on a test blog first; see the [setup guide](docs/SETUP.md) for exact menu and widget examples.
 
-1. **Download** the [ZIP](https://github.com/puikinsh/Pixel-Blogger-Template/releases/latest/download/pixel-blogger-template.zip) or clone this repository
+1. **Download** [pixel-blogger-template.zip](https://github.com/puikinsh/Pixel-Blogger-Template/releases/latest) or clone this repository
 2. **Sign in to Blogger** at [blogger.com](https://www.blogger.com) and pick your blog
 3. **Open the theme editor** — *Theme* → *Customize* dropdown → **Edit HTML**
 4. **Replace the code** — select everything, delete it, and paste the full contents of `Pixel-Blogger-Template.xml`

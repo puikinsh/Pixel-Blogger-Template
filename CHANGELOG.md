@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-14
+
+Development candidate. Native Blogger acceptance and publication are pending.
+
+### Added
+
+- Added article reading time, optional contents, progress, copy link and a remembered light, dark or system reading theme.
+- Added up to three related stories from the first visible label and an optional three-column featured grid.
+- Added continuous validation for XML, JavaScript and Chrome fixtures.
+
+### Changed
+
+- Made featured covers responsive, updated article typography and author spacing, and improved mobile controls and empty search results.
+- Move the existing ad and author nodes to preserve their event handlers. Keep the existing Layout gadget IDs and pagination.
+- Limit packaged documentation to public guides and versioned notes.
+
+### Fixed
+
+- Preserve embedded images, third-party CDN paths and query parameters when resizing Blogger thumbnails.
+- Omit empty label links and render Blogger’s results message directly, including text containing quotes.
+- Separate the close button from the search input.
+
 ### Documentation
 
 - Reviewed the four legacy GitHub issues against 2.4.1 and the live demo. Clarified raw XML downloads, the `slider` setting, label-feed URLs and unlabeled Recent posts; recorded the remaining desktop performance measurement gap.
