@@ -28,11 +28,11 @@ Created and maintained by [Colorlib](https://colorlib.com), Pixel is a fast, AdS
 - **Font Awesome 7 icons, embedded** — the icons the theme uses ship inside the template as a subsetted font, so a stock install downloads no icon files at all; Google Fonts still load without blocking the first paint
 - **Self-updating copyright year** in the footer
 
-## Pixel 2.5.0 candidate
+## What’s new in 2.5.0
 
-Pixel keeps its original masthead, 60/40 featured grid, magazine sections, sidebar, and article design by default. The [setup guide](docs/SETUP.md) explains how to opt into three equal columns, reading tools or related stories. See the [candidate notes](docs/releases/2.5.0.md) before testing.
+Pixel keeps its original masthead, 60/40 featured grid, magazine sections, sidebar, and article design by default. The [setup guide](docs/SETUP.md) explains how to opt into three equal columns, reading tools or related stories. This version improves the Send button contrast, search controls and responsive images. See the [release notes](docs/releases/2.5.0.md).
 
-The public demo and latest stable download remain on 2.4.1. In GitHub Releases, choose **pixel-blogger-template.zip** for the full package or **Pixel-Blogger-Template.xml** for the theme alone.
+In [GitHub Releases](https://github.com/puikinsh/Pixel-Blogger-Template/releases/latest), choose **pixel-blogger-template.zip** for the full package or **Pixel-Blogger-Template.xml** for the theme alone.
 
 ## What’s new in 2.4.1
 

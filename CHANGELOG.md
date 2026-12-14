@@ -8,8 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [2.5.0] - 2026-12-14
 
-Development candidate. Native Blogger acceptance and publication are pending.
-
 ### Added
 
 - Added opt-in article reading time, optional contents, progress, copy link and a remembered light, dark or system reading theme.
@@ -37,7 +35,7 @@ Development candidate. Native Blogger acceptance and publication are pending.
 
 ### Tests
 
-- Added skin-variable coverage and expanded the Chrome fixture for unlabeled Recent entries, encoded label-feed paths and custom list/gallery initialization. All 43 regressions pass.
+- Added skin-variable coverage and expanded the Chrome fixture for unlabeled Recent entries, encoded label-feed paths and custom list/gallery initialization. All 47 local regressions pass, including the default magazine layout and Send button contrast checks.
 
 ## [2.4.1] - 2026-11-05
 

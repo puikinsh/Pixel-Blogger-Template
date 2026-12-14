@@ -1,6 +1,6 @@
 # Upgrading to Pixel 2.5.0
 
-Test this candidate on a separate blog first. Retain the previous XML and gadget settings for rollback. Existing featured widgets keep their original layout. To try the equal-column option, add `data-layout="columns"` to the featured span. The [setup guide](SETUP.md) covers post-level options for the reader and related stories, both off by default.
+Test this version on a separate blog first. Retain the previous XML and gadget settings for rollback. Existing featured widgets keep their original layout. To try the equal-column option, add `data-layout="columns"` to the featured span. The [setup guide](SETUP.md) covers post-level options for the reader and related stories, both off by default.
 
 If you enable reading tools, check custom colors in dark mode. Verify long headings, ads, comments and mobile navigation in the default layout. Restore your backup if any owner content changes unexpectedly.
 
